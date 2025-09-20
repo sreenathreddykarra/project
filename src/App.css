@@ -1,0 +1,131 @@
+/* 1. Define Reusable Variables */
+:root {
+  --blue-600: #2563eb;
+  --blue-800: #1e40af;
+  --blue-100: #e0e7ff;
+  --slate-100: #f1f5f9;
+  --slate-800: #1e293b;
+  --white: #fff;
+  --red-600: #dc2626;
+  --radius: 6px;
+  --shadow: 0 1px 10px rgba(0, 0, 0, 0.04);
+}
+
+/* 2. Global & Layout Styles */
+body, #root, .App {
+  min-height: 100vh;
+  background: var(--slate-100);
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  color: var(--slate-800);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 2rem;
+  background: var(--blue-600);
+  color: var(--white);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.two-col-layout {
+  display: grid;
+  gap: 2rem;
+  padding: 2rem;
+  position: relative;
+}
+
+/* 3. Shared Styles for Panels & Cards */
+.middle, .details-panel, .modal-content, .job-card-simple {
+  background: var(--white);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 2rem;
+}
+
+.job-card-simple {
+  padding: 0.8rem 1rem;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  background: #f9f9f9;
+}
+
+/* 4. Shared Styles for Buttons */
+.btn-secondary, .btn-primary, .role-btn, .apply-button, .modal-content button, .delete-btn {
+  padding: 0.5rem 1.2rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-weight: 500;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn-secondary { background: transparent; color: var(--white); border-color: var(--white); }
+.btn-secondary:hover { background: var(--blue-100); color: var(--blue-600); border-color: var(--blue-100); }
+
+.btn-primary { background: var(--white); color: var(--blue-600); }
+.btn-primary:hover { background: #93c5fd; color: var(--blue-800); }
+
+.role-btn { background: var(--blue-100); color: var(--blue-800); }
+.role-btn:hover { background: #dbeafe; }
+
+.apply-button { background: var(--blue-600); color: var(--white); }
+.apply-button:hover { background: var(--blue-800); }
+
+.delete-btn { color: var(--red-600); background: transparent; padding: 2px 6px; font-size: 0.9rem; }
+.delete-btn:hover { background: #fee2e2; }
+
+.back-button { background: none; border: none; color: var(--blue-600); cursor: pointer; font-size: 1rem; font-weight: 600; }
+.back-button:hover { text-decoration: underline; }
+
+/* 5. Form & Input Styles */
+.location-filter, .modal-content input {
+  font-size: 1rem;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid #ccc;
+  border-radius: var(--radius);
+  display: block;
+}
+.location-filter { width: 40%; }
+.modal-content input { width: 100%; }
+
+.experience-filters { margin-bottom: 1.5rem; }
+.experience-filters label { margin-right: 1.5rem; font-weight: 500; cursor: pointer; }
+
+/* 6. Component-Specific Styles */
+.jobs-list { max-height: 60vh; overflow-y: auto; }
+.job-card-simple h3, .job-card-simple p { margin: 0.25rem 0; }
+
+.details-panel { position: relative; overflow-y: auto; }
+.dragger { position: absolute; top: 0; bottom: 0; left: 0; width: 5px; background: #ccc; cursor: ew-resize; z-index: 100; }
+.dragger:hover { background: #999; }
+
+.entry-level-message { margin-top: 10px; font-weight: 600; color: #b45309; background-color: #fef3c7; padding: 8px 12px; border-radius: var(--radius); }
+
+/* 7. States (Loading, Error, Modal) */
+.loading, .error { text-align: center; padding: 2.5em; font-size: 1.2rem; color: #64748b; }
+.error, .error-text { color: var(--red-600); }
+.error-text { font-size: 0.85rem; display: block; }
+input.input-error { border-color: var(--red-600); }
+
+.modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.modal-content h2 { margin: 0 0 1.4rem 0; color: var(--blue-600); }
+.modal-content label { display: block; margin-bottom: 1rem; }
+.modal-content button { background: var(--blue-600); color: var(--white); }
+.modal-content button[type="button"] { background: #9ca3af; }
+.modal-content button:hover { filter: brightness(1.1); }
+
+/* 8. Responsive Adjustments */
+@media (max-width: 900px) {
+  .two-col-layout { grid-template-columns: 1fr; padding: 0.5rem; }
+  .details-panel { display: none; }
+  .middle { padding: 1rem; min-width: 0; }
+}
